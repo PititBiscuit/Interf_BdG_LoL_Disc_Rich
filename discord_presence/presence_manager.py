@@ -187,10 +187,9 @@ class DiscordPresenceManager:
         try:
             self.rpc.update(
                 details=status[:128],
-                state=state,
+                state="En attente d'une partie",
                 large_image="leaguedeslegendes",
-                large_text="League of Legends",
-                start=start_timestamp
+                large_text="League of Legends"
             )
 
         except Exception as error:
