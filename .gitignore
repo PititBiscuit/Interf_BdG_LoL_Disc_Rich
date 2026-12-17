@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Tests
+.pytest_cache/
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+
+# Fichiers sensibles
+.env
+.env.*
+
+# Logs
+logs/*.log
+!logs/.gitkeep
+
+# Compilation et exécutable
+build/
+dist/

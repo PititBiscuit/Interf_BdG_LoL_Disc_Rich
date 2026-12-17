@@ -1,8 +1,4 @@
-pydantic
 pypresence
-python-dotenv
 psutil
-pytest
 requests
-psutil
-riot
+python-dotenv

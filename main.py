@@ -5,20 +5,30 @@ from riot.api_client import RiotAPIClient
 from riot.lobby_manager import LobbyManager
 from discord_presence.presence_manager import DiscordPresenceManager
 from riot.game_detector import GameDetector
+from core.logger import logger
+from core.name_manager import NameManager
+import os
+from dotenv import load_dotenv
 
-APPLICATION_ID = "1582263294427660310"
+load_dotenv()
+
+APPLICATION_ID = os.getenv("DISCORD_CLIENT_ID")
+
+if not APPLICATION_ID:
+    raise ValueError("DISCORD_CLIENT_ID absent du fichier .env")
 
 riot = RiotAPIClient()
 lobby = LobbyManager()
 game_detector = GameDetector(lobby)
 discord = DiscordPresenceManager(APPLICATION_ID)
+name_manager = NameManager()
 
 if not discord.connect():
-    print("Impossible de démarrer Discord Rich Presence.")
+    logger.error("Impossible de démarrer Discord Rich Presence.")
     exit()
 
-print("\n--- LEAGUE OF LEGENDS TRACKER ---")
-print("En attente d'une partie...\n")
+logger.info("\n--- LEAGUE OF LEGENDS TRACKER ---")
+logger.info("En attente d'une partie...\n")
 
 dernier_champion = None
 erreurs_consecutives = 0
@@ -69,6 +79,7 @@ def recuperer_premades_en_partie(game_data):
 
         resultats.append({
             "riot_id": riot_id,
+            "display_name": name_manager.get_display_name(riot_id),
             "champion": joueur.get("championName", "Inconnu"),
             "kills": scores.get("kills", 0),
             "deaths": scores.get("deaths", 0),
@@ -88,7 +99,7 @@ try:
                     game_status["status"]
                 )
 
-        print(
+        logger.info(
             f"Phase : {game_status['phase']} | "
             f"Statut : {game_status['status']} | "
             f"Queue ID : {game_status['queue_id']}"
@@ -103,7 +114,7 @@ try:
 
                 premades = recuperer_premades_en_partie(game_data)
 
-                print(
+                logger.info(
                     f"{champion} | "
                     f"{stats['kills']}/"
                     f"{stats['deaths']}/"
@@ -112,7 +123,7 @@ try:
                 )
 
                 for joueur in premades:
-                    print(
+                    logger.info(
                         f"Prémade : {joueur['riot_id']} | "
                         f"{joueur['champion']} | "
                         f"{joueur['kills']}/"
@@ -122,6 +133,7 @@ try:
 
                 discord.update_presence(
                     champion=champion,
+                    status=game_status["status"],
                     kills=stats["kills"],
                     deaths=stats["deaths"],
                     assists=stats["assists"],
@@ -133,12 +145,15 @@ try:
                 dernier_champion = champion
 
         else:
-            erreurs_consecutives += 1
+            if game_status["phase"] in ("InProgress", "Reconnect"):
+                erreurs_consecutives += 1
 
-            print(
-                f"API indisponible "
-                f"({erreurs_consecutives}/{MAX_ERREURS})"
-            )
+                logger.warning(
+                    f"API Live Client indisponible "
+                    f"({erreurs_consecutives}/{MAX_ERREURS})"
+                )
+            else:
+                erreurs_consecutives = 0
 
             # Tant que nous sommes dans le lobby,
             # mémoriser les membres du groupe.
@@ -146,32 +161,46 @@ try:
                 nouveaux_premades = lobby.get_premade_players()
 
                 if nouveaux_premades:
-                    premades_memorises = nouveaux_premades
-
-                    print("\n--- PRÉMADES MÉMORISÉES ---")
-
-                    for joueur in premades_memorises:
-                        print(
-                            f"{joueur['game_name']}#"
-                            f"{joueur['tag_line']}"
+                    nouveaux_ids = {
+                        normaliser_riot_id(
+                            f"{joueur['game_name']}#{joueur['tag_line']}"
                         )
+                        for joueur in nouveaux_premades
+                    }
+
+                    anciens_ids = {
+                        normaliser_riot_id(
+                            f"{joueur['game_name']}#{joueur['tag_line']}"
+                        )
+                        for joueur in premades_memorises
+                    }
+
+                    if nouveaux_ids != anciens_ids:
+                        premades_memorises = nouveaux_premades
+
+                        logger.info("--- PRÉMADES MÉMORISÉES ---")
+
+                        for joueur in premades_memorises:
+                            logger.info(
+                                f"{joueur['game_name']}#{joueur['tag_line']}"
+                            )
 
             except Exception as error:
-                print("Récupération du lobby impossible :", error)
+                logger.exception("Récupération du lobby impossible :")
 
             
             if erreurs_consecutives >= MAX_ERREURS:
                 if dernier_champion is not None:
                     dernier_champion = None
                     premades_memorises = []
-                    print("Fin de partie détectée.")
+                    logger.info("Fin de partie détectée.")
 
 
         time.sleep(INTERVALLE)
 
 except KeyboardInterrupt:
-    print("\nArrêt du programme...")
+    logger.info("\nArrêt du programme...")
 
 finally:
     discord.disconnect()
-    print("Programme arrêté.")
+    logger.info("Programme arrêté.")

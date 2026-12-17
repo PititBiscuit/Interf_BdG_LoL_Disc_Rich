@@ -2,6 +2,7 @@
 import psutil
 import requests
 import urllib3
+from core.logger import logger
 
 
 urllib3.disable_warnings(
@@ -57,7 +58,7 @@ class LobbyManager:
         """Récupère les membres du lobby."""
 
         if not self.find_lcu_connection():
-            print("Connexion LCU introuvable.")
+            logger.debug("Connexion LCU introuvable.")
             return []
 
         url = (
@@ -75,7 +76,7 @@ class LobbyManager:
             return response.json()
 
         except requests.RequestException as error:
-            print("Erreur récupération du lobby :", error)
+            logger.debug("Erreur récupération du lobby : %s", error)
             return []
 
     def get_player_identity(self, puuid):
@@ -102,7 +103,7 @@ class LobbyManager:
             }
 
         except requests.RequestException as error:
-            print("Erreur identification joueur :", error)
+            logger.debug("Erreur identification joueur : %s", error)
             return None
 
     def get_premade_players(self):

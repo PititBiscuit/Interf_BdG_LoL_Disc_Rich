@@ -1,6 +1,7 @@
 #API Riot Live Client Data (LCD) pour récupérer les informations du jeu et des joueurs
 import requests
 import urllib3
+from core.logger import logger
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -21,7 +22,7 @@ class RiotAPIClient:
             return response.json()
 
         except requests.exceptions.RequestException as error:
-            print("Erreur API Riot :", error)
+            logger.debug("API Riot Live Client indisponible : %s", error)
             return None
 
     def get_player_stats(self, game_data):

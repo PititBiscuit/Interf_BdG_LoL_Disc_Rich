@@ -1,4 +1,4 @@
-
+from core.logger import logger
 
 class GameDetector:
     """Détecte la phase et le mode de jeu League of Legends."""
@@ -11,8 +11,9 @@ class GameDetector:
         450: "ARAM",
         1700: "Arena",
         1710: "Arena",
-        1740: "Arena",
+        1740: "Arena Bravery",
         2400: "ARAM Mayhem",
+        3100: "Custom",
     }
 
     def __init__(self, lobby_manager):
@@ -43,7 +44,7 @@ class GameDetector:
             return response.json()
 
         except Exception as error:
-            print("Erreur Game Detector :", error)
+            logger.debug("Erreur Game Detector : %s", error)
             return None
 
     def get_gameflow_phase(self):

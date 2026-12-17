@@ -1,6 +1,7 @@
 
 from pypresence import Presence
 import time
+from core.logger import logger
 
 
 class DiscordPresenceManager:
@@ -14,11 +15,11 @@ class DiscordPresenceManager:
         try:
             self.rpc.connect()
             self.connected = True
-            print("Connexion à Discord réussie !")
+            logger.info("Connexion à Discord réussie !")
             return True
 
         except Exception as error:
-            print("Impossible de se connecter à Discord :", error)
+            logger.exception("Impossible de se connecter à Discord :")
             return False
 
     def update_presence(
@@ -49,15 +50,17 @@ class DiscordPresenceManager:
             premade_parts = []
 
             for player in premades:
-                riot_id = player.get("riot_id", "Inconnu")
+                display_name = player.get(
+                    "display_name",
+                    player.get("riot_id", "Inconnu")
+                )
                 champion_name = player.get("champion", "Inconnu")
-
                 player_kills = player.get("kills", 0)
                 player_deaths = player.get("deaths", 0)
                 player_assists = player.get("assists", 0)
 
                 premade_text = (
-                    f"{riot_id} - {champion_name} - "
+                    f"{display_name} - {champion_name} - "
                     f"{player_kills}/{player_deaths}/{player_assists}"
                 )
 
@@ -85,7 +88,7 @@ class DiscordPresenceManager:
             )
 
         except Exception as error:
-            print("Erreur Rich Presence :", error)
+            logger.exception("Erreur Rich Presence :")
 
     
     def update_status_presence(self, status):
@@ -103,10 +106,10 @@ class DiscordPresenceManager:
             )
 
         except Exception as error:
-            print("Erreur Rich Presence :", error)
+            logger.exception("Erreur Rich Presence :")
 
     def disconnect(self):
         if self.connected:
             self.rpc.close()
             self.connected = False
-            print("Déconnexion de Discord.")
+            logger.info("Déconnexion de Discord.")
