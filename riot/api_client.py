@@ -1,4 +1,4 @@
-
+#API Riot Live Client Data (LCD) pour récupérer les informations du jeu et des joueurs
 import requests
 import urllib3
 

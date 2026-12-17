@@ -5,3 +5,4 @@ psutil
 pytest
 requests
 psutil
+riot
