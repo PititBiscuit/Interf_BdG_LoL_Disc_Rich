@@ -1,0 +1,34 @@
+# Interface BdG LoL - Discord Rich Presence
+# Copyright (C) 2026 _ptitbiscuit
+#
+# SPDX-License-Identifier: GPL-3.0-only
+#
+# Environnement de compilation de référence
+# Python : 3.13.16
+# Plateforme : Windows x64
+# Inventaire : 17/12/2026
+
+# Dépendances directes
+pypresence==4.6.2
+psutil==7.2.2
+requests==2.34.2
+python-dotenv==1.2.4
+pystray==0.19.5
+Pillow==13.0.0
+
+# Dépendances transitives et modules embarqués
+six==1.17.0
+urllib3==2.8.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+idna==3.22
+typing_extensions==4.16.0
+
+# Outils et dépendances de compilation
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.11
+altgraph==0.17.5
+packaging==26.4
+pefile==2024.8.26
+pywin32-ctypes==0.2.3
+setuptools==84.2.1

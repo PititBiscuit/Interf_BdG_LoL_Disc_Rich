@@ -21,3 +21,19 @@ logs/*.log
 # Compilation et exécutable
 build/
 dist/
+
+# Pseudonymes personnels
+config/custom_names.txt
+
+# Fichiers générés par PyInstaller
+*.spec
+
+# Fichier de compilation destiné à la distribution
+!LoL-Discord-Rich-Presence-release.spec
+# Sauvegardes de développement
+*.backup
+
+# Archives sources tierces conservées localement
+third_party_sources/*.tar.gz
+third_party_sources/*.tar.xz
+third_party_sources/*.zip

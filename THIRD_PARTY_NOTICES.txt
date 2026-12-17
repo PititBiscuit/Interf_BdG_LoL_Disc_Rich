@@ -1,0 +1,461 @@
+# Interface BdG LoL - Discord Rich Presence
+# THIRD-PARTY NOTICES
+
+Copyright (C) 2026 _ptitbiscuit
+
+## 1. PROJECT LICENSE
+
+Interface BdG LoL - Discord Rich Presence is licensed under the GNU General Public License, version 3 only (GPL-3.0-only).
+
+The full license text is provided in the LICENSE file at the root of the project.
+
+This application uses third-party software distributed under its respective licenses. The project's license does not replace or supersede the licenses applicable to third-party components.
+
+Original third-party license texts, copyright notices and disclaimers are provided in the licenses/ directory.
+
+This document covers the reference build environment and associated third-party components. Inclusion in this document does not necessarily mean that a component is embedded in the distributed executable.
+
+## 2. PYTHON DEPENDENCIES
+
+### pypresence 4.6.2
+
+License: MIT
+
+Project: https://github.com/qwertyquerty/pypresence
+
+License file:
+licenses/pypresence/pypresence-4.6.2.dist-info/licenses/LICENSE
+
+### psutil 7.2.2
+
+License: BSD-3-Clause
+
+Project: https://github.com/giampaolo/psutil
+
+License file:
+licenses/psutil/psutil-7.2.2.dist-info/LICENSE
+
+### Requests 2.34.2
+
+License: Apache-2.0
+
+Project: https://github.com/psf/requests
+
+License and notice files:
+licenses/requests/requests-2.34.2.dist-info/licenses/LICENSE
+licenses/requests/requests-2.34.2.dist-info/licenses/NOTICE
+
+### python-dotenv 1.2.4
+
+License: BSD-3-Clause
+
+Project: https://github.com/theskumar/python-dotenv
+
+License file:
+licenses/python-dotenv/python_dotenv-1.2.4.dist-info/licenses/LICENSE
+
+### Pystray 0.19.5
+
+License: LGPL-3.0-or-later
+
+Copyright (C) 2016-2022 Moses Palmér
+
+Project: https://github.com/moses-palmer/pystray
+
+License files:
+licenses/pystray/pystray-0.19.5.dist-info/COPYING
+licenses/pystray/pystray-0.19.5.dist-info/COPYING.LGPL
+
+The corresponding Pystray source archive is provided in:
+
+third_party_sources/pystray-0.19.5.tar.gz
+
+Source provenance and verification information are documented in:
+
+third_party_sources/README.md
+
+Instructions for modifying Pystray and rebuilding the application are provided in BUILD.md.
+
+### Pillow 13.0.0
+
+License: MIT-CMU
+
+Project: https://github.com/python-pillow/Pillow
+
+License and attribution files:
+licenses/pillow/pillow-13.0.0.dist-info/licenses/LICENSE
+licenses/pillow/ATTRIBUTIONS.txt
+
+Additional native library notices are described in Section 4.
+
+### Six 1.17.0
+
+License: MIT
+
+Project: https://github.com/benjaminp/six
+
+License file:
+licenses/six/six-1.17.0.dist-info/LICENSE
+
+### urllib3 2.8.0
+
+License: MIT
+
+Project: https://github.com/urllib3/urllib3
+
+License file:
+licenses/urllib3/urllib3-2.8.0.dist-info/licenses/LICENSE.txt
+
+### Certifi 2026.11.20
+
+License: MPL-2.0
+
+Project: https://github.com/certifi/python-certifi
+
+License files:
+licenses/certifi/certifi-2026.11.20.dist-info/licenses/LICENSE
+licenses/certifi/MPL-2.0.txt
+
+The corresponding Certifi source archive, including its certificate bundle, is provided in:
+
+third_party_sources/certifi-2026.11.20.tar.gz
+
+Source provenance and verification information are documented in:
+
+third_party_sources/README.md
+
+### charset-normalizer 3.5.3
+
+License: MIT
+
+Project: https://github.com/jawah/charset_normalizer
+
+License file:
+licenses/charset-normalizer/charset_normalizer-3.5.3.dist-info/licenses/LICENSE
+
+### idna 3.22
+
+License: BSD-3-Clause
+
+Project: https://github.com/kjd/idna
+
+License file:
+licenses/idna/idna-3.22.dist-info/licenses/LICENSE.md
+
+### typing_extensions 4.16.0
+
+License: PSF-2.0
+
+Project: https://github.com/python/typing_extensions
+
+License file:
+licenses/typing_extensions/LICENSE
+
+## 3. PYTHON INTERPRETER AND NATIVE COMPONENTS
+
+### Python 3.13.16
+
+The application uses the Windows x64 distribution of Python.
+
+Python is distributed under the Python Software Foundation License and associated historical and third-party license terms.
+
+Project: https://www.python.org/
+
+License file:
+licenses/python/LICENSE.txt
+
+The original Python license file includes additional conditions for the Windows binary build and notices for associated third-party components.
+
+### OpenSSL 3.5.9
+
+License: Apache-2.0
+
+Project: https://www.openssl.org/
+
+License and attribution files:
+licenses/openssl/LICENSE.txt
+licenses/openssl/AUTHORS.md
+
+### Expat 2.8.5
+
+License: MIT
+
+Project: https://github.com/libexpat/libexpat
+
+License file:
+licenses/expat/COPYING
+
+### libmpdec 4.0.0
+
+License: BSD-2-Clause
+
+Project: https://www.bytereef.org/mpdecimal/
+
+License file:
+licenses/libmpdec/LICENSE.txt
+
+### zlib 1.3.1
+
+License: Zlib
+
+Project: https://zlib.net/
+
+License file:
+licenses/zlib/LICENSE.txt
+
+### XZ Utils / liblzma
+
+The Python reference build identifies XZ Utils 5.2.5 as a build dependency.
+
+Project: https://tukaani.org/xz/
+
+Applicable license terms depend on the individual components and source files.
+
+License and attribution files:
+licenses/xz/AUTHORS
+licenses/xz/COPYING
+licenses/xz/COPYING.GPLv2
+licenses/xz/COPYING.GPLv3
+licenses/xz/COPYING.LGPLv2.1
+
+### bzip2 1.0.8
+
+Copyright (C) 1996-2019 Julian R Seward.
+
+The original bzip2 license is included in:
+
+licenses/python/LICENSE.txt
+
+### libffi
+
+The Python reference build identifies libffi 3.4.4 as a build dependency.
+
+License: MIT
+
+Project: https://github.com/libffi/libffi
+
+The original libffi license is included in:
+
+licenses/python/LICENSE.txt
+
+## 4. PILLOW AND ASSOCIATED NATIVE LIBRARIES
+
+Pillow 13.0.0 is distributed with license notices for associated native libraries and third-party code.
+
+These notices cover components including:
+
+- Brotli 1.2.0
+- FreeType 2.14.3
+- HarfBuzz 14.5.0
+- Little CMS 2.19.1
+- libavif 1.4.2
+- libjpeg-turbo 3.2.0
+- libpng 1.6.58
+- libwebp 1.6.0
+- OpenJPEG 2.5.4
+- LibTIFF 4.7.2
+- XZ Utils 5.8.4
+- zlib-ng 2.3.3
+
+The original Pillow license and associated third-party license notices are preserved in:
+
+licenses/pillow/pillow-13.0.0.dist-info/licenses/LICENSE
+
+Additional attributions are provided in:
+
+licenses/pillow/ATTRIBUTIONS.txt
+
+### FreeType attribution
+
+FreeType is used under the FreeType License (FTL).
+
+Portions of this software are copyright © 2026 The FreeType Project (https://freetype.org). All rights reserved.
+
+This software is based in part on the work of the FreeType Team.
+
+### Independent JPEG Group attribution
+
+This software is based in part on the work of the Independent JPEG Group.
+
+### University of California, Berkeley attribution
+
+This software includes code developed by the University of California, Berkeley.
+
+Copyright (c) 1985, 1986 The Regents of the University of California.
+All rights reserved.
+
+### XZ Utils attribution
+
+This software includes code from XZ Utils (https://tukaani.org/xz/).
+
+## 5. BUILD TOOLS AND ASSOCIATED COMPONENTS
+
+This section documents the reference build environment and associated license notices. Not all listed build tools are redistributed with the application.
+
+The PyInstaller bootloader and applicable runtime components are covered by their respective license terms and exceptions.
+
+The inclusion of a build tool in this inventory does not, by itself, require redistribution of its source archive.
+
+### PyInstaller 6.22.3
+
+License: GPL-2.0-or-later with the PyInstaller special exception.
+
+Project: https://pyinstaller.org/
+
+License file:
+licenses/pyinstaller/pyinstaller-6.22.3.dist-info/licenses/COPYING.txt
+
+The PyInstaller special exception permits distribution of applications generated using PyInstaller under other applicable license terms, subject to the conditions of that exception.
+
+### PyInstaller Hooks Contrib 2026.11
+
+License terms: GPL-2.0-or-later for standard hooks and Apache-2.0 for runtime hooks, as specified by the project.
+
+Project: https://github.com/pyinstaller/pyinstaller-hooks-contrib
+
+License file:
+licenses/pyinstaller-hooks-contrib/pyinstaller_hooks_contrib-2026.11.dist-info/licenses/LICENSE
+
+### altgraph 0.17.5
+
+License: MIT
+
+License file:
+licenses/altgraph/altgraph-0.17.5.dist-info/LICENSE
+
+### packaging 26.4
+
+License: Apache-2.0 OR BSD-2-Clause
+
+License files:
+licenses/packaging/packaging-26.4.dist-info/licenses/LICENSE
+licenses/packaging/packaging-26.4.dist-info/licenses/LICENSE.APACHE
+licenses/packaging/packaging-26.4.dist-info/licenses/LICENSE.BSD
+
+### pefile 2024.8.26
+
+License: MIT
+
+License file:
+licenses/pefile/pefile-2024.8.26.dist-info/LICENSE
+
+### pywin32-ctypes 0.2.3
+
+License: BSD-3-Clause
+
+License file:
+licenses/pywin32-ctypes/pywin32_ctypes-0.2.3.dist-info/LICENSE.txt
+
+### Setuptools 84.2.1
+
+License: MIT
+
+Project: https://github.com/pypa/setuptools
+
+License file:
+licenses/setuptools/setuptools-84.2.1.dist-info/licenses/LICENSE
+
+Setuptools includes vendored third-party components with their own license terms.
+
+The collected notices cover:
+
+- autocommand 2.2.2
+- backports.tarfile 1.2.0
+- importlib_metadata 8.7.1
+- jaraco.text 4.0.0
+- jaraco.context 6.1.0
+- jaraco.functools 4.4.0
+- more-itertools 10.8.0
+- packaging 26.3
+- platformdirs 4.4.0
+- tomli 2.4.0
+- wheel 0.46.3
+- zipp 3.23.0
+
+Original vendored license files are preserved under:
+
+licenses/setuptools/setuptools/_vendor/
+
+Additional Setuptools notices are preserved in:
+
+licenses/setuptools/setuptools/config/NOTICE
+licenses/setuptools/setuptools/config/_validate_pyproject/NOTICE
+
+## 6. MICROSOFT WINDOWS AND VISUAL C++ RUNTIME
+
+Microsoft Windows and Microsoft Visual C++ runtime components are copyrighted by Microsoft Corporation.
+
+The reference release build excludes the following separately redistributable runtime DLLs:
+
+- VCRUNTIME140.dll
+- VCRUNTIME140_1.dll
+
+Microsoft Visual C++ Redistributable v14 (x64) is an external system prerequisite.
+
+Official Microsoft download:
+https://aka.ms/vc14/vc_redist.x64.exe
+
+The Windows binary distribution of Python includes additional conditions concerning Microsoft Distributable Code.
+
+These original conditions are preserved in:
+
+licenses/python/LICENSE.txt
+
+Exclusion of the runtime DLLs does not imply that all Microsoft Distributable Code has been removed from the remaining binaries.
+
+Nothing in this notice grants additional rights to Microsoft proprietary components or imposes Microsoft-specific restrictions on the project's GPL-covered source code.
+
+## 7. SOURCE CODE AVAILABILITY
+
+Project repository:
+
+https://github.com/PititBiscuit/Interf_BdG_LoL_Disc_Rich
+
+The complete Corresponding Source required by the applicable licenses must be made available to recipients of each distributed binary version, including private distributions to friends.
+
+When binaries are distributed by download, equivalent access to the required corresponding source must be provided at no additional charge, in accordance with the applicable license terms.
+
+The source distribution must correspond to the binary version being distributed and include the required build and modification instructions.
+
+The reference build environment is documented in:
+
+- requirements-build.txt
+- LoL-Discord-Rich-Presence-release.spec
+- BUILD.md
+
+Third-party source archives currently collected:
+
+- third_party_sources/pystray-0.19.5.tar.gz
+- third_party_sources/certifi-2026.11.20.tar.gz
+
+Source archive provenance, versions and SHA-256 checksums are documented in:
+
+third_party_sources/README.md
+
+These archives do not replace any additional corresponding source obligations applicable to the distributed work.
+
+## 8. MODIFICATION AND REBUILDING
+
+Users may exercise the rights granted by the applicable free and open-source software licenses, including the rights to study, modify and rebuild the covered software.
+
+Instructions for rebuilding the application and replacing or modifying Pystray are provided in BUILD.md.
+
+Nothing in this project's distribution terms is intended to restrict reverse engineering for debugging modifications to LGPL-covered components where permitted by the applicable license.
+
+## 9. TRADEMARKS AND DISCLAIMER
+
+League of Legends and Riot Games are trademarks or registered trademarks of Riot Games, Inc.
+
+Discord and associated marks belong to their respective owners.
+
+Microsoft, Windows and Visual Studio are trademarks or registered trademarks of Microsoft Corporation.
+
+All other trademarks belong to their respective owners.
+
+This project is independent and is not affiliated with, sponsored by or endorsed by Riot Games, Discord, Microsoft or the authors of its third-party dependencies.
+
+The software is provided without warranty, to the extent permitted by applicable law.
+
+The original warranty disclaimers and limitations of liability of third-party components remain applicable as stated in their respective licenses.
+
+End of THIRD-PARTY NOTICES.

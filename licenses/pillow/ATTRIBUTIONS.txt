@@ -1,0 +1,50 @@
+Interface BdG LoL - Discord Rich Presence
+
+Pillow 13.0.0 - Third-party attributions
+=======================================
+
+This application uses Pillow 13.0.0 and associated native libraries.
+
+The original Pillow license and accompanying third-party license
+notices are preserved in the LICENSE file supplied with Pillow.
+
+FreeType 2.14.3
+---------------
+
+FreeType is used under the FreeType License (FTL).
+
+Portions of this software are copyright © 2026 The FreeType
+Project (https://freetype.org). All rights reserved.
+
+This software is based in part on the work of the FreeType Team.
+
+libjpeg-turbo 3.2.0
+-------------------
+
+This software is based in part on the work of the Independent JPEG
+Group.
+
+LibTIFF 4.7.2
+-------------
+
+This software includes code developed by the University of
+California, Berkeley.
+
+Copyright (c) 1985, 1986 The Regents of the University of California.
+All rights reserved.
+
+XZ Utils 5.8.4
+--------------
+
+This software includes code from XZ Utils
+(https://tukaani.org/xz/).
+
+Additional notices
+------------------
+
+The original copyright notices, license terms and warranty
+disclaimers of Pillow and its associated third-party components
+are retained in the original Pillow LICENSE file.
+
+These attributions do not imply endorsement of this application
+by the respective authors or copyright holders.

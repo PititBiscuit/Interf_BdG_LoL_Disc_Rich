@@ -1,0 +1,4 @@
+# Lit un pseudo/ligne sous la forme : [Riot ID]=[Pseudo Custom]
+# exemple : PtitBiscuit#Singe=Grand_Timonier
+# Majuscules et Minuscules ignorées, en cas de non correspondance, le RiotID par défaut sera affiché
+#Pour appliquer les changements, sauvegarder le présent fichier et redémarrer l'application
